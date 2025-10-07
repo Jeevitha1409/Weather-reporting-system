@@ -1,0 +1,30 @@
+import requests
+import json
+
+# API endpoint and key
+api_key = "YOUR_API_KEY"
+city = "London"
+api_url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
+
+# Get weather data
+response = requests.get(api_url)
+data = response.json()
+
+# Parse weather data
+weather = data["weather"][0]["description"]
+temperature = data["main"]["temp"]
+humidity = data["main"]["humidity"]
+wind_speed = data["wind"]["speed"]
+
+# Print weather report
+print(f"Weather in {city}: {weather}")
+print(f"Temperature: {temperature}°C")
+print(f"Humidity: {humidity}%")
+print(f"Wind Speed: {wind_speed} m/s")
+
+# Optional: save data to a file or database
+with open("weather_report.txt", "w") as f:
+    f.write(f"Weather in {city}: {weather}\n")
+    f.write(f"Temperature: {temperature}°C\n")
+    f.write(f"Humidity: {humidity}%\n")
+    f.write(f"Wind Speed: {wind_speed} m/s\n")
